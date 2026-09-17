@@ -1,76 +1,366 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:gravity="center_horizontal">
+    android:background="#F0F4F8">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Autentificare"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:layout_marginTop="32dp"
-        android:layout_marginBottom="32dp" />
-
-    <TextView
+    <!-- Контейнер карточек -->
+    <FrameLayout
+        android:id="@+id/cardContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="E-mail"
-        android:textSize="16sp" />
+        android:layout_gravity="center"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp">
 
-    <EditText
-        android:id="@+id/etEmail"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="introduceți e-mailul"
-        android:inputType="textEmailAddress"
-        android:layout_marginBottom="16dp" />
+        <!-- ========================= -->
+        <!-- СТАРТОВАЯ КАРТОЧКА (WELCOME) -->
+        <!-- ========================= -->
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Parolă"
-        android:textSize="16sp" />
+        <LinearLayout
+            android:id="@+id/welcomeCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="28dp"
+            android:background="@drawable/bg_card"
+            android:elevation="12dp"
+            android:gravity="center_horizontal">
 
-    <EditText
-        android:id="@+id/etPassword"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="introduceți parola"
-        android:inputType="textPassword"
-        android:layout_marginBottom="16dp" />
+            <!-- Иконка-логотип -->
+            <FrameLayout
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:background="@drawable/bg_welcome_icon"
+                android:layout_marginBottom="20dp">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Confirmare parolă"
-        android:textSize="16sp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="👤"
+                    android:textSize="36sp" />
+            </FrameLayout>
 
-    <EditText
-        android:id="@+id/etConfirmPassword"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="reintroduceți parola"
-        android:inputType="textPassword"
-        android:layout_marginBottom="8dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bine ai venit!"
+                android:textColor="#1A202C"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
 
-    <TextView
-        android:id="@+id/tvError"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="#FF0000"
-        android:textSize="14sp"
-        android:visibility="gone"
-        android:layout_marginBottom="16dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Alegeți o opțiune pentru a continua:"
+                android:textColor="#718096"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:layout_marginBottom="32dp" />
 
-    <Button
-        android:id="@+id/btnLogin"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Conectare"
-        android:layout_marginTop="16dp" />
+            <!-- Кнопка Вход (Logare) -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnWelcomeLogin"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Logare"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:background="@drawable/bg_button_primary"
+                android:elevation="4dp"
+                android:layout_marginBottom="14dp" />
 
-</LinearLayout>
+            <!-- Кнопка Регистрация (Inregistrare) -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnWelcomeRegister"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Înregistrare"
+                android:textColor="#1565C0"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:background="@drawable/bg_button_outlined"
+                android:elevation="2dp" />
+
+        </LinearLayout>
+
+        <!-- ========================= -->
+        <!-- КАРТОЧКА ВХОДА (LOGIN) -->
+        <!-- ========================= -->
+
+        <LinearLayout
+            android:id="@+id/loginCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="28dp"
+            android:background="@drawable/bg_card"
+            android:elevation="12dp"
+            android:visibility="gone">
+
+            <!-- Кнопка назад -->
+            <TextView
+                android:id="@+id/btnBackFromLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="← Înapoi"
+                android:textColor="#1565C0"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:padding="4dp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Autentificare"
+                android:textColor="#1A202C"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="24dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="E-mail"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#4A5568"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etLoginEmail"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="introduceți e-mailul"
+                android:inputType="textEmailAddress"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textSize="15sp"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Parolă"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#4A5568"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etLoginPassword"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="introduceți parola"
+                android:inputType="textPassword"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textSize="15sp"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/tvLoginError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#E53E3E"
+                android:textSize="14sp"
+                android:visibility="gone"
+                android:layout_marginBottom="12dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Conectare"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:background="@drawable/bg_button_primary"
+                android:elevation="4dp"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/switchToRegisterFromLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="Nu ai un cont? Înregistrează-te"
+                android:textColor="#1565C0"
+                android:textSize="14sp"
+                android:padding="8dp" />
+
+        </LinearLayout>
+
+        <!-- ========================= -->
+        <!-- КАРТОЧКА РЕГИСТРАЦИИ (REGISTER) -->
+        <!-- ========================= -->
+
+        <LinearLayout
+            android:id="@+id/registerCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="28dp"
+            android:background="@drawable/bg_card"
+            android:elevation="12dp"
+            android:visibility="gone">
+
+            <!-- Кнопка назад -->
+            <TextView
+                android:id="@+id/btnBackFromRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="← Înapoi"
+                android:textColor="#1565C0"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:padding="4dp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Înregistrare"
+                android:textColor="#1A202C"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="20dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="E-mail"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#4A5568"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etRegisterEmail"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="introduceți e-mailul"
+                android:inputType="textEmailAddress"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textSize="15sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Parolă"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#4A5568"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etRegisterPassword"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="introduceți parola"
+                android:inputType="textPassword"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textSize="15sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Confirmare parolă"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#4A5568"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etRegisterConfirmPassword"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="reintroduceți parola"
+                android:inputType="textPassword"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textSize="15sp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Ошибка -->
+            <TextView
+                android:id="@+id/tvRegisterError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#E53E3E"
+                android:textSize="14sp"
+                android:visibility="gone"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Успех -->
+            <LinearLayout
+                android:id="@+id/registerSuccess"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:visibility="gone"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:gravity="center"
+                    android:text="✓"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_success_circle" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" Înregistrare reușită!"
+                    android:textColor="#2E7D32"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnRegister"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Înregistrare"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:background="@drawable/bg_button_primary"
+                android:elevation="4dp"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/switchToLoginFromRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="Ai deja un cont? Autentifică-te"
+                android:textColor="#1565C0"
+                android:textSize="14sp"
+                android:padding="8dp" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</FrameLayout>

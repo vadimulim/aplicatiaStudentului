@@ -23,9 +23,52 @@
             </intent-filter>
         </activity>
 
-        <!-- MainActivity откроется только после успешного входа -->
         <activity
             android:name=".MainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".StudentsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AddStudentActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".NotesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ShopActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".WeatherActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".NewsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CalculatorActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".GalleryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MusicActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".VideoActivity"
             android:exported="false" />
 
     </application>

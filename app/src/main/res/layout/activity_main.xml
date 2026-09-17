@@ -2,7 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:background="#F8FAFC">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,21 +15,24 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Formular"
-            android:textSize="28sp"
+            android:text="Formular adăugare elev"
+            android:textColor="#1E293B"
+            android:textSize="26sp"
             android:textStyle="bold"
             android:layout_marginBottom="24dp" />
 
         <!-- Иконка для загрузки изображения -->
         <ImageView
             android:id="@+id/imageProfile"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:background="#EFEFEF"
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:background="@drawable/bg_welcome_icon"
             android:scaleType="centerCrop"
             android:src="@android:drawable/ic_menu_camera"
             android:clickable="true"
             android:focusable="true"
+            android:padding="24dp"
+            android:elevation="4dp"
             android:layout_marginBottom="24dp" />
 
         <!-- Поле Nume -->
@@ -36,12 +40,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Nume"
-            android:textSize="16sp" />
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#4A5568"
+            android:layout_marginBottom="4dp" />
 
         <EditText
             android:id="@+id/editNume"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
+            android:hint="introduceți numele"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textSize="15sp"
             android:layout_marginBottom="16dp" />
 
         <!-- Поле Prenume -->
@@ -49,25 +60,39 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Prenume"
-            android:textSize="16sp" />
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#4A5568"
+            android:layout_marginBottom="4dp" />
 
         <EditText
             android:id="@+id/editPrenume"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
+            android:hint="introduceți prenumele"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textSize="15sp"
             android:layout_marginBottom="16dp" />
 
-        <!-- Поле Data naștere -->
+        <!-- Поле Data nașterii -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="data naștere"
-            android:textSize="16sp" />
+            android:text="Data nașterii"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#4A5568"
+            android:layout_marginBottom="4dp" />
 
         <EditText
             android:id="@+id/editData"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
+            android:hint="selectați data nașterii"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textSize="15sp"
             android:focusable="false"
             android:clickable="true"
             android:layout_marginBottom="16dp" />
@@ -76,66 +101,123 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="lista studii"
-            android:textSize="16sp" />
+            android:text="Nivel studii"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#4A5568"
+            android:layout_marginBottom="4dp" />
 
         <Spinner
             android:id="@+id/spinnerStudii"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_marginBottom="16dp" />
 
         <!-- Пол -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="sex"
-            android:textSize="16sp" />
+            android:text="Sex"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#4A5568"
+            android:layout_marginBottom="4dp" />
 
-        <CheckBox
-            android:id="@+id/checkFeminin"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Meminin" />
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
 
-        <CheckBox
-            android:id="@+id/checkMasculin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Masculin" />
+            <CheckBox
+                android:id="@+id/checkFeminin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Feminin"
+                android:layout_marginEnd="24dp" />
+
+            <CheckBox
+                android:id="@+id/checkMasculin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Masculin" />
+        </LinearLayout>
 
         <!-- Специальность -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="specialitatea"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp" />
+            android:text="Specialitatea"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#4A5568"
+            android:layout_marginBottom="4dp" />
 
         <RadioGroup
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:orientation="horizontal"
             android:layout_marginBottom="24dp">
 
             <RadioButton
                 android:id="@+id/radioInformatica"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="informatica" />
+                android:text="Informatică"
+                android:layout_marginEnd="24dp" />
 
             <RadioButton
                 android:id="@+id/radioTehnologii"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="tehnologii" />
+                android:text="Tehnologii" />
         </RadioGroup>
 
-        <!-- Кнопка сохранения -->
-        <Button
-            android:id="@+id/buttonSalveaza"
+        <!-- Зеленый блок с галочкой успеха -->
+        <LinearLayout
+            android:id="@+id/saveSuccessLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="SALVEAZĂ" />
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:visibility="gone"
+            android:padding="10dp"
+            android:background="@drawable/bg_switch"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:text="✓"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_success_circle" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" Adăugat cu succes!"
+                android:textColor="#2E7D32"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <!-- Кнопка сохранения -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonSalveaza"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Salvează elev"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:background="@drawable/bg_button_primary"
+            android:elevation="4dp" />
 
     </LinearLayout>
 </ScrollView>
